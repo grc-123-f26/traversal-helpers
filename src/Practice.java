@@ -20,19 +20,19 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        Set<Integer> traverse = new HashSet<>();
+        Set<Integer> values = new HashSet<>();
         if (root == null) return new HashSet<>();   
-        helperDfs(root, traverse);
-        
-        return traverse;
+        helperAV(root, values);
+
+        return values;
     }
-    private static void helperDfs(TreeNode current, Set<Integer> result) {
+    private static void helperAV(TreeNode current, Set<Integer> result) {
         if(current == null) {
             return;
         }
         result.add(current.data);
-        helperDfs(current.left, result);
-        helperDfs(current.right, result);
+        helperAV(current.left, result);
+        helperAV(current.right, result);
     }
 
     /**
@@ -55,9 +55,24 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
-    }
+        //left || right one child
+        if (root == null) return new HashSet<Integer>();
+        Set<Integer> values = new HashSet<>();
+        helperOCV(root, values);
 
+        return values;
+    }
+    private static void helperOCV(TreeNode current, Set<Integer> result) {
+        if (current == null) return;
+        if (current.left != null && current.right == null) {
+            result.add(current.data);
+        }
+        if (current.left == null && current.right != null) {
+            result.add(current.data);
+        }
+        helperOCV(current.left, result);
+        helperOCV(current.right, result);
+    }
     /**
      * Returns how many different even values are held in the tree.
      * An even value that appears more than once is only counted once.
