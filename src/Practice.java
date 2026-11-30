@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class Practice {
@@ -18,7 +21,16 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> inorderList = new HashSet<>();
+        helperDfs(root, inorderList);   // mutates the list
+        return inorderList;
+    }
+
+    private static void helperDfs(TreeNode current, Set<Integer> inorderList) {
+        if (current == null) return;
+        helperDfs(current.left, inorderList);
+        inorderList.add(current.data);
+        helperDfs(current.right, inorderList);
     }
 
     /**
