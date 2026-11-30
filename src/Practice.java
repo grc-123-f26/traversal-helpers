@@ -1,4 +1,6 @@
+import java.util.HashSet;
 import java.util.Set;
+import java.util.TreeSet;
 
 public class Practice {
 
@@ -18,7 +20,19 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> traverse = new HashSet<>();
+        if (root == null) return new HashSet<>();   
+        helperDfs(root, traverse);
+        
+        return traverse;
+    }
+    private static void helperDfs(TreeNode current, Set<Integer> result) {
+        if(current == null) {
+            return;
+        }
+        result.add(current.data);
+        helperDfs(current.left, result);
+        helperDfs(current.right, result);
     }
 
     /**
