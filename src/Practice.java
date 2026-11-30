@@ -94,6 +94,26 @@ public class Practice {
     public static int countUniqueEvens(TreeNode root) {
         Set<Integer> evens = new HashSet<>();
         if (root == null) return 0;
+        evenHelper(root.left, evens);
+        if(root.data % 2 == 0) {
+            evens.add(root.data);
+        }
+        evenHelper(root.right, evens);
+        if(root.data % 2 == 0) {
+            evens.add(root.data);
+        }
+        return evens.size();
+    }
+    private static void evenHelper(TreeNode node, Set<Integer> evenSet) {
+        if (node == null) return;
+        evenHelper(node.left, evenSet);
+        if (node.data % 2 == 0) {
+            evenSet.add(node.data);
+        }
+        evenHelper(node.right, evenSet);
+        if (node.data % 2 == 0) {
+            evenSet.add(node.data);
+        }
     }
 
     /**
