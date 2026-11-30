@@ -127,6 +127,26 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
+        if (root == null) return false;
+        Set<Integer> nums = new HashSet<>();
+        return checker(root, nums);
+    }
+
+    private static boolean checker(TreeNode node, Set<Integer> values) {
+        if (node == null) return false;
+
+        if (values.contains(node.data)) {
+            return true;
+        }
+
+        values.add(node.data);
+        boolean leftTree = checker(node.left, values);
+        boolean rightTree = checker(node.right, values);
+
+        if (leftTree == true || rightTree == true) {
+            return true;
+        }
+
         return false;
     }
 }
