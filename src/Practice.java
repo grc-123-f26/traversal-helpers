@@ -134,6 +134,20 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        if (root == null) return false;
+        Set<Integer> uniques = new HashSet<>();
+        boolean leftbool = uHelper(root.left, uniques);
+        boolean thisbool = uniques.contains(root.data);
+        uniques.add(root.data);
+        boolean rightbool = uHelper(root.right, uniques);
+        return leftbool || thisbool || rightbool;
+    }
+    private static boolean uHelper (TreeNode node, Set<Integer> uniques) {
+        if (node == null) return false;
+        boolean leftbool = uHelper(node.left, uniques);
+        boolean thisbool = uniques.contains(node.data);
+        uniques.add(node.data);
+        boolean rightbool = uHelper(node.right, uniques);
+        return leftbool || thisbool || rightbool;
     }
 }
