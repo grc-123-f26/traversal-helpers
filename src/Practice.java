@@ -53,7 +53,23 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> childVal = new HashSet<>();
+        if (root == null) return childVal;
+
+        OneChildHelper(root.left, childVal);
+        if ((root.left == null && root.right != null) || (root.left != null && root.right == null)) {
+            childVal.add(root.data);
+        }
+        OneChildHelper(root.right, childVal);
+        return childVal;
+    }
+    private static void OneChildHelper (TreeNode node, Set<Integer> oneSet) {
+        if (node == null) return;
+        OneChildHelper(node.left, oneSet);
+        if ((node.left == null && node.right != null) || (node.left != null && node.right == null)) {
+            oneSet.add(node.data);
+        }
+        OneChildHelper(node.right, oneSet);
     }
 
     /**
@@ -76,7 +92,8 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> evens = new HashSet<>();
+        if (root == null) return 0;
     }
 
     /**
