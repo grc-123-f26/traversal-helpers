@@ -1,4 +1,6 @@
+import java.util.HashSet;
 import java.util.Set;
+import java.util.TreeSet;
 
 public class Practice {
 
@@ -18,7 +20,19 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        if (root == null) return new TreeSet<>();
+        Set<Integer> allValues = new TreeSet<>();
+        values(root, allValues);
+        return allValues;
+    }
+
+    private static void values(TreeNode node, Set<Integer> result) {
+        if (node == null) return;
+
+        result.add(node.data);
+
+        values(node.left, result);
+        values(node.right, result);
     }
 
     /**
@@ -41,7 +55,21 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        if (root == null) return new TreeSet<>();
+        
+        Set<Integer> val = new TreeSet<>();
+        oneChild(root, val);
+        return val;
+    }
+
+    private static void oneChild(TreeNode node, Set<Integer> values) {
+        if (node == null) return;
+        if (node.left == null && node.right != null || node.left != null && node.right == null) {
+            values.add(node.data);
+        }
+
+        oneChild(node.left, values);
+        oneChild(node.right, values);
     }
 
     /**
@@ -64,7 +92,21 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        if (root == null) return 0;
+        Set<Integer> count = new HashSet<>();
+        counter(root, count);
+        return count.size();
+    }
+
+    private static void counter(TreeNode node, Set<Integer> values) {
+        if (node == null) return;
+
+        if (!values.contains(node.data) && node.data % 2 == 0) {
+            values.add(node.data);
+        }
+
+        counter(node.left, values);
+        counter(node.right, values);
     }
 
     /**
