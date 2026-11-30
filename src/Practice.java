@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class Practice {
@@ -18,7 +21,16 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> inorderList = new HashSet<>();
+        helperDfs(root, inorderList);   // mutates the list
+        return inorderList;
+    }
+
+    private static void helperDfs(TreeNode current, Set<Integer> inorderList) {
+        if (current == null) return;
+        helperDfs(current.left, inorderList);
+        inorderList.add(current.data);
+        helperDfs(current.right, inorderList);
     }
 
     /**
@@ -41,7 +53,23 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> childVal = new HashSet<>();
+        if (root == null) return childVal;
+
+        OneChildHelper(root.left, childVal);
+        if ((root.left == null && root.right != null) || (root.left != null && root.right == null)) {
+            childVal.add(root.data);
+        }
+        OneChildHelper(root.right, childVal);
+        return childVal;
+    }
+    private static void OneChildHelper (TreeNode node, Set<Integer> oneSet) {
+        if (node == null) return;
+        OneChildHelper(node.left, oneSet);
+        if ((node.left == null && node.right != null) || (node.left != null && node.right == null)) {
+            oneSet.add(node.data);
+        }
+        OneChildHelper(node.right, oneSet);
     }
 
     /**
@@ -64,7 +92,28 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> evens = new HashSet<>();
+        if (root == null) return 0;
+        evenHelper(root.left, evens);
+        if(root.data % 2 == 0) {
+            evens.add(root.data);
+        }
+        evenHelper(root.right, evens);
+        if(root.data % 2 == 0) {
+            evens.add(root.data);
+        }
+        return evens.size();
+    }
+    private static void evenHelper(TreeNode node, Set<Integer> evenSet) {
+        if (node == null) return;
+        evenHelper(node.left, evenSet);
+        if (node.data % 2 == 0) {
+            evenSet.add(node.data);
+        }
+        evenHelper(node.right, evenSet);
+        if (node.data % 2 == 0) {
+            evenSet.add(node.data);
+        }
     }
 
     /**
@@ -85,6 +134,20 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        if (root == null) return false;
+        Set<Integer> uniques = new HashSet<>();
+        boolean leftbool = uHelper(root.left, uniques);
+        boolean thisbool = uniques.contains(root.data);
+        uniques.add(root.data);
+        boolean rightbool = uHelper(root.right, uniques);
+        return leftbool || thisbool || rightbool;
+    }
+    private static boolean uHelper (TreeNode node, Set<Integer> uniques) {
+        if (node == null) return false;
+        boolean leftbool = uHelper(node.left, uniques);
+        boolean thisbool = uniques.contains(node.data);
+        uniques.add(node.data);
+        boolean rightbool = uHelper(node.right, uniques);
+        return leftbool || thisbool || rightbool;
     }
 }
