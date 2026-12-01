@@ -1,4 +1,7 @@
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Set;
+import java.util.Map;
 
 public class Practice {
 
@@ -18,7 +21,19 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        if (root == null) return new HashSet<>();
+
+        Set<Integer> values = new HashSet<>();
+        helperDFS_AV(root, values);
+        return values;
+    }
+
+    public static void helperDFS_AV(TreeNode current, Set<Integer> result) {
+        if (current == null) return;
+
+        helperDFS_AV(current.left, result);
+        helperDFS_AV(current.right, result);
+        result.add(current.data);
     }
 
     /**
@@ -41,7 +56,26 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        // LEFT OR RIGHT, ONE CHILD
+        if (root == null) return new HashSet<>();
+        Set<Integer> values = new HashSet<>();
+        helperDFS_OCV(root, values);
+        return values;
+    }
+
+    private static void helperDFS_OCV(TreeNode current, Set<Integer> result) {
+        if (current == null) return;
+
+        helperDFS_OCV(current.left, result);
+        helperDFS_OCV(current.right, result);
+
+        if (current.left != null && current.right == null) {
+            result.add(current.data);
+        }
+        
+        if (current.left == null && current.right != null) {
+            result.add(current.data);
+        }
     }
 
     /**
@@ -64,7 +98,29 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        if (root == null) return 0;
+
+        int count = 0;
+        Set<Integer> setOfNums = new HashSet<>();
+        setOfNums = helperDFS_CUE(root, setOfNums);
+
+        for (int number : setOfNums) {
+            if (number % 2 == 0) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private static Set<Integer> helperDFS_CUE(TreeNode current, Set<Integer> setOfNums) {
+        if (current == null) return new HashSet<>();
+
+        helperDFS_CUE(current.left, setOfNums);
+        helperDFS_CUE(current.right, setOfNums);
+        setOfNums.add(current.data);
+
+        return setOfNums;
     }
 
     /**
@@ -85,6 +141,30 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
+        if (root == null) return false;
+
+        Map<Integer,Integer> numFrequency = new HashMap<>();
+        helperDFS_HRV(root, numFrequency);
+
+        for (int num : numFrequency.keySet()) {
+            if (numFrequency.get(num) > 1) {
+                return true;
+            }
+        }
+
         return false;
+    }
+
+    private static void helperDFS_HRV(TreeNode current, Map<Integer,Integer> numFrequency) {
+        if (current == null) return;
+
+        helperDFS_HRV(current.left, numFrequency);
+        helperDFS_HRV(current.right, numFrequency);
+
+        if (numFrequency.get(current.data) == null) {
+            numFrequency.put(current.data, 1);
+        } else {
+            numFrequency.put(current.data, numFrequency.get(current.data) + 1);    
+        }
     }
 }
