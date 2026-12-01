@@ -1,4 +1,5 @@
 import java.util.Set;
+import java.util.HashSet;
 
 public class Practice {
 
@@ -18,7 +19,23 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> uniqueSet = new HashSet<>();
+        return allValuesHelper(root, uniqueSet);
+    }
+
+    public static Set<Integer> allValuesHelper(TreeNode current, Set<Integer> set)
+    {
+        if (current == null)
+        {
+            return set;
+        }
+        if (!set.contains(current.data))
+        {
+            set.add(current.data);
+        }
+        allValuesHelper(current.left, set);
+        allValuesHelper(current.right, set);
+        return set;
     }
 
     /**
@@ -41,7 +58,22 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> oneChildSet = new HashSet<>();
+        return oneChildValuesHelper(root, oneChildSet);
+    }
+    public static Set<Integer> oneChildValuesHelper (TreeNode current, Set<Integer> set)
+    {
+        if (current == null)
+        {
+            return set;
+        }
+        if ((current.left == null && current.right != null) || (current.left != null && current.right == null))
+        {
+            set.add(current.data);
+        }
+        oneChildValuesHelper(current.left, set);
+        oneChildValuesHelper(current.right, set);
+        return set;
     }
 
     /**
@@ -64,7 +96,23 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> uniqueEven = new HashSet<>();
+        uniqueEven = countUniqueEvensHelper(root, uniqueEven);
+        return uniqueEven.size();
+    }
+    public static Set<Integer> countUniqueEvensHelper(TreeNode current, Set<Integer> set)
+    {
+        if (current == null)
+        {
+            return set;
+        }
+        if (current.data % 2 == 0)
+        {
+            set.add(current.data);
+        }
+        countUniqueEvensHelper(current.left, set);
+        countUniqueEvensHelper(current.right, set);
+        return set;
     }
 
     /**
@@ -85,6 +133,23 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        Set<Integer> booleanCheck = new HashSet<>();
+        return hasRepeatedValueHelper(root, booleanCheck);
     }
+    public static boolean hasRepeatedValueHelper(TreeNode current, Set<Integer> set)
+    {
+        if (current == null)
+        {
+            return false;
+        }
+        if (set.contains(current.data))
+        {
+            return true;
+        }
+        set.add(current.data);
+        
+        return hasRepeatedValueHelper(current.left, set) || hasRepeatedValueHelper(current.right, set);
+    }
+
+   
 }
