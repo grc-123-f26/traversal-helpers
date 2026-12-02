@@ -126,6 +126,16 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        if (root == null) {return false;}
+        Set<Integer> values = new HashSet<>();
+        return helperHRV(root, values);
+    }
+    private static boolean helperHRV(TreeNode current, Set<Integer> result) {
+        //check if it can add the value
+        if (current == null) {return false;}
+        if (!result.add(current.data)) {
+            return true;
+        }
+        return helperHRV(current.left, result) || helperHRV(current.right, result);
     }
 }
