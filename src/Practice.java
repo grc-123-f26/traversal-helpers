@@ -1,4 +1,6 @@
+import java.util.HashSet;
 import java.util.Set;
+import java.util.TreeSet;
 
 public class Practice {
 
@@ -18,7 +20,19 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        if (root == null) return new HashSet<>();   
+        helperAV(root, values);
+
+        return values;
+    }
+    private static void helperAV(TreeNode current, Set<Integer> result) {
+        if(current == null) {
+            return;
+        }
+        result.add(current.data);
+        helperAV(current.left, result);
+        helperAV(current.right, result);
     }
 
     /**
@@ -41,9 +55,24 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
-    }
+        //left || right one child
+        if (root == null) return new HashSet<Integer>();
+        Set<Integer> values = new HashSet<>();
+        helperOCV(root, values);
 
+        return values;
+    }
+    private static void helperOCV(TreeNode current, Set<Integer> result) {
+        if (current == null) return;
+        if (current.left != null && current.right == null) {
+            result.add(current.data);
+        }
+        if (current.left == null && current.right != null) {
+            result.add(current.data);
+        }
+        helperOCV(current.left, result);
+        helperOCV(current.right, result);
+    }
     /**
      * Returns how many different even values are held in the tree.
      * An even value that appears more than once is only counted once.
@@ -64,7 +93,19 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        //if (root.data %2 == 0) add to set
+        if (root == null) {return 0;}
+        Set<Integer> values = new HashSet<>();
+        helperCUE(root, values);
+        return values.size();
+    }
+    private static void helperCUE(TreeNode current, Set<Integer> result) {
+        if (current==null) {return;}
+        if (current.data % 2 == 0) {
+            result.add(current.data);
+        }
+        helperCUE(current.left, result);
+        helperCUE(current.right, result);
     }
 
     /**
@@ -85,6 +126,16 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        if (root == null) {return false;}
+        Set<Integer> values = new HashSet<>();
+        return helperHRV(root, values);
+    }
+    private static boolean helperHRV(TreeNode current, Set<Integer> result) {
+        //check if it can add the value
+        if (current == null) {return false;}
+        if (!result.add(current.data)) {
+            return true;
+        }
+        return helperHRV(current.left, result) || helperHRV(current.right, result);
     }
 }
