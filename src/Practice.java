@@ -1,3 +1,4 @@
+import java.util.HashSet;
 import java.util.Set;
 
 public class Practice {
@@ -51,8 +52,25 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+    Set<Integer> result = new HashSet<>();
+
+    if (root == null) {
+        return result;
     }
+
+    if ((root.left != null && root.right == null) ||
+        (root.left == null && root.right != null)) {
+        result.add(root.data);
+    }
+
+    result.addAll(oneChildValues(root.left));
+    result.addAll(oneChildValues(root.right));
+
+    return result;
+}
+
+// Time complexity: O(n²) in the worst case,
+// where n is the number of nodes in the tree.
 
     /**
      * Returns how many different even values are held in the tree.
