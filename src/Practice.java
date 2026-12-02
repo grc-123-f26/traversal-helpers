@@ -1,3 +1,4 @@
+import java.util.HashSet;
 import java.util.Set;
 
 public class Practice {
@@ -18,7 +19,19 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        helperDfs1(root, values);
+        return values;
+    }
+    private static void helperDfs1(TreeNode root, Set<Integer> values) {
+        if (root == null) {
+            return;
+        }
+        
+        values.add(root.data);
+        helperDfs1(root.left, values);
+        helperDfs1(root.right, values);
+
     }
 
     /**
@@ -31,17 +44,33 @@ public class Practice {
      *          5    40
      *         /    /  \
      *       -9    11   2
-     *               \
+     *               \ 
      *                26
      * returns {5, 11}
      * (18 and 40 have two children; -9, 26 and 2 have none)
      *
      * @param root the root of a binary tree of integers; may be null
-     * @return a set of the values of all one-child nodes (in any order),
+     * @return a set of the values of all one-child nodes (in any order), 
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        helperDfs(root, values);
+        return values;
+    }
+
+private static void helperDfs(TreeNode root, Set<Integer> values) {
+        if (root == null) {
+            return;
+        }
+        
+        if ((root.left == null && root.right != null) || (root.left != null && root.right == null)) {
+            values.add(root.data); 
+        }
+        
+        helperDfs(root.left, values);
+        helperDfs(root.right, values);
+
     }
 
     /**
@@ -61,10 +90,26 @@ public class Practice {
      *
      * @param root the root of a binary tree of integers; may be null
      * @return the number of unique even values in the tree,
-     *         or 0 if there are none or root is null
+     *         or 0 if there are none or root is null 
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> evenValues = new HashSet<>();
+        helperDfs2(root, evenValues); 
+        return evenValues.size();
+
+    }
+
+    private static void helperDfs2(TreeNode root, Set<Integer> evenValues) {
+        if (root == null) {
+            return;
+        }
+
+        if (root.data % 2 == 0) {
+            evenValues.add(root.data);
+        }
+        
+        helperDfs2(root.left, evenValues);
+        helperDfs2(root.right, evenValues);
     }
 
     /**
@@ -82,9 +127,23 @@ public class Practice {
      *
      * @param root the root of a binary tree of integers; may be null
      * @return true if some value appears more than once in the tree,
-     *         false otherwise (including when root is null)
+     *         false otherwise (including when root is null) 
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        Set<Integer> repeated = new HashSet<>();
+        return helperDfs3(root, repeated);
+    }
+
+    private static boolean helperDfs3(TreeNode root, Set<Integer> repeated) {
+        if (root == null) {
+            return false;
+        }
+
+        if (repeated.contains(root.data)) {
+            return true;
+        }
+        repeated.add(root.data);
+
+        return helperDfs3(root.left, repeated) || helperDfs3(root.right, repeated);
     }
 }
