@@ -1,4 +1,5 @@
 import java.util.Set;
+import java.util.HashSet;
 
 public class Practice {
 
@@ -18,7 +19,17 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        helperAllValues(root, values);
+        return values;
+    }
+
+    public static void helperAllValues(TreeNode current, Set<Integer> s)
+    {
+        if(current == null) return;
+        s.add(current.data);
+        helperAllValues(current.left, s);
+        helperAllValues(current.right, s);
     }
 
     /**
@@ -41,7 +52,22 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        helperOneChildValues(root, values);
+        return values;
+    }
+
+    public static void helperOneChildValues(TreeNode current, Set<Integer> s)
+    {
+        if(current == null) return;
+
+        if(current.left != null && current.right == null || current.left == null && current.right != null)
+        {
+            s.add(current.data);
+        }    
+
+        helperOneChildValues(current.left, s);
+        helperOneChildValues(current.right, s);
     }
 
     /**
@@ -64,7 +90,22 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> even = new HashSet<>();
+        helperCountUniqueEvens(root, even);
+        return even.size();
+    }
+
+    public static void helperCountUniqueEvens(TreeNode current, Set<Integer> even)
+    {
+        if(current == null) return;
+        
+        if(current.data % 2 == 0)
+        {
+            even.add(current.data);
+        }
+
+        helperCountUniqueEvens(current.left, even);
+        helperCountUniqueEvens(current.right, even);
     }
 
     /**
@@ -85,6 +126,27 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        Set<Integer> values = new HashSet<>();
+        return helperHasRepeatedValue(root, values);
+    }
+
+    public static boolean helperHasRepeatedValue(TreeNode current, Set<Integer> values)
+    {
+        if(current == null) return false;
+
+        if(values.contains(current.data))
+        {
+            return true;
+        }
+
+        else
+        {
+            values.add(current.data);
+        }
+
+        boolean left = helperHasRepeatedValue(current.left, values);
+        boolean right = helperHasRepeatedValue(current.right, values);
+
+        return left || right;
     }
 }
