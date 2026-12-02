@@ -1,4 +1,6 @@
+import java.util.HashSet;
 import java.util.Set;
+import java.util.Stack;
 
 public class Practice {
 
@@ -18,7 +20,16 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        if (root == null) {
+            return values;
+        }
+
+        values.add(root.data);
+        values.addAll(allValues(root.left));
+        values.addAll(allValues(root.right));
+
+        return values;
     }
 
     /**
@@ -41,7 +52,22 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        if (root == null) {
+            return values;
+        }
+
+        boolean onlyLeft = (root.left != null && root.right == null);
+        boolean onlyRight = (root.right != null && root.left == null);
+
+        if (onlyLeft || onlyRight) {
+            values.add(root.data);
+        }
+
+        values.addAll(oneChildValues(root.left));
+        values.addAll(oneChildValues(root.right));
+
+        return values;
     }
 
     /**
@@ -64,7 +90,31 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> uniqueEvens = new HashSet<>();
+        if (root == null) {
+            return 0;
+        }
+
+        Stack<TreeNode> stack = new Stack<>();
+        stack.push(root);
+
+        while (!stack.isEmpty()) {
+            TreeNode current = stack.pop();
+
+            if (current.data % 2 == 0) {
+                uniqueEvens.add(current.data);
+            }
+
+            if (current.left != null) {
+                stack.push(current.left);
+            }
+
+            if (current.right != null) {
+                stack.push(current.right);
+            }
+        }
+
+        return uniqueEvens.size();
     }
 
     /**
@@ -85,6 +135,31 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
+        if (root == null) {
+            return false;
+        }
+
+        Set<Integer> seen = new HashSet<>();
+        Stack<TreeNode> stack = new Stack<>();
+
+        stack.push(root);
+
+        while (!stack.isEmpty()) {
+            TreeNode current = stack.pop();
+
+            if (!seen.add(current.data)) {
+                return true;
+            }
+
+            if (current.left != null) {
+                stack.push(current.left);
+            }
+
+            if (current.right != null) {
+                stack.push(current.right);
+            }
+        }
+
         return false;
     }
 }
