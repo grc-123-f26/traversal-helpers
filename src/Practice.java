@@ -18,8 +18,18 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+    Set<Integer> result = new HashSet<>();
+
+    if (root == null) {
+        return result;
     }
+
+    result.add(root.data);
+    result.addAll(allValues(root.left));
+    result.addAll(allValues(root.right));
+
+    return result;
+}
 
     /**
      * Returns a set containing the values of every node in the tree that
