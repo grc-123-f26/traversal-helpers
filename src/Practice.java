@@ -1,3 +1,4 @@
+import java.util.HashSet;
 import java.util.Set;
 
 public class Practice {
@@ -18,8 +19,18 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+    Set<Integer> result = new HashSet<>();
+
+    if (root == null) {
+        return result;
     }
+
+    result.add(root.data);
+    result.addAll(allValues(root.left));
+    result.addAll(allValues(root.right));
+
+    return result;
+}
 
     /**
      * Returns a set containing the values of every node in the tree that
@@ -41,8 +52,25 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+    Set<Integer> result = new HashSet<>();
+
+    if (root == null) {
+        return result;
     }
+
+    if ((root.left != null && root.right == null) ||
+        (root.left == null && root.right != null)) {
+        result.add(root.data);
+    }
+
+    result.addAll(oneChildValues(root.left));
+    result.addAll(oneChildValues(root.right));
+
+    return result;
+}
+
+// Time complexity: O(n²) in the worst case,
+// where n is the number of nodes in the tree.
 
     /**
      * Returns how many different even values are held in the tree.
@@ -63,9 +91,27 @@ public class Practice {
      * @return the number of unique even values in the tree,
      *         or 0 if there are none or root is null
      */
-    public static int countUniqueEvens(TreeNode root) {
-        return 0;
+   public static int countUniqueEvens(TreeNode root) {
+    Set<Integer> result = new HashSet<>();
+    collectEvens(root, result);
+    return result.size();
+}
+
+private static void collectEvens(TreeNode root, Set<Integer> result) {
+    if (root == null) {
+        return;
     }
+
+    if (root.data % 2 == 0) {
+        result.add(root.data);
+    }
+
+    collectEvens(root.left, result);
+    collectEvens(root.right, result);
+}
+
+// Time complexity: O(n) expected,
+// where n is the number of nodes in the tree.
 
     /**
      * Returns whether any value appears in more than one node of the tree.
@@ -85,6 +131,25 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
+    Set<Integer> seen = new HashSet<>();
+    return hasRepeatedValue(root, seen);
+}
+
+private static boolean hasRepeatedValue(TreeNode root, Set<Integer> seen) {
+    if (root == null) {
         return false;
     }
+
+    if (seen.contains(root.data)) {
+        return true;
+    }
+
+    seen.add(root.data);
+
+    return hasRepeatedValue(root.left, seen) ||
+           hasRepeatedValue(root.right, seen);
+}
+
+// Time complexity: O(n) expected,
+// where n is the number of nodes in the tree.
 }
