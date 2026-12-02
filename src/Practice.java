@@ -119,6 +119,15 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        return hasRepeat(root, new HashSet<>());
+    }
+
+    private static boolean hasRepeat(TreeNode node, Set<Integer> seen){
+        if(node == null) 
+            return false;
+        if(! seen.add(node.data))
+            return true;
+        
+        return hasRepeat(node.left, seen) || hasRepeat(node.right, seen);
     }
 }
