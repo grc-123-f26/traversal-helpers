@@ -1,3 +1,4 @@
+import java.util.HashSet;
 import java.util.Set;
 
 public class Practice {
@@ -17,8 +18,16 @@ public class Practice {
      * @return a set of all the values in the tree (in any order),
      *         or an empty set if root is null
      */
-    public static Set<Integer> allValues(TreeNode root) {
-        return null;
+    public static Set<Integer> allValues(TreeNode root) 
+    {
+        if(root == null){return new HashSet<>();}
+        Set<Integer> results = new HashSet<>();
+        results.add(root.data);
+        Set<Integer> left = allValues(root.left);
+        Set<Integer> right = allValues(root.right);
+        results.addAll(left);
+        results.addAll(right);
+        return results;
     }
 
     /**
@@ -40,8 +49,18 @@ public class Practice {
      * @return a set of the values of all one-child nodes (in any order),
      *         or an empty set if there are none or root is null
      */
-    public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+    public static Set<Integer> oneChildValues(TreeNode root) 
+    {   
+        if(root == null){return new HashSet<>();}
+        Set<Integer> result = new HashSet<>();
+        if(root.left == null && root.right != null || root.left != null && root.right == null){
+            result.add(root.data);
+        }        
+        Set<Integer> left = oneChildValues(root.left);
+        Set<Integer> right = oneChildValues(root.right);
+        result.addAll(left);
+        result.addAll(right);
+        return result;
     }
 
     /**
@@ -64,7 +83,18 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        if(root == null){return 0;}
+        int result = 0;
+        Set<Integer> EvenN = allValues(root);
+        if(root.data % 2 == 0 ){
+            EvenN.add(root.data);
+        }
+        for(int i : EvenN){
+            if(i % 2 == 0){
+                result++;
+            }
+        }
+        return result;
     }
 
     /**
