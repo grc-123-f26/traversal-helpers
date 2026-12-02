@@ -1,4 +1,4 @@
-import java.util.Set;
+import java.util.*;
 
 public class Practice {
 
@@ -18,7 +18,16 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> treeVals = new HashSet<>();
+        collect(root, treeVals);
+        return treeVals;
+    }
+
+    private static void collect(TreeNode node, Set<Integer> treeVals) {
+        if(node == null) return;
+        treeVals.add(node.data); 
+        collect(node.left, treeVals);
+        collect(node.right, treeVals);
     }
 
     /**
@@ -41,8 +50,19 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> singles = new HashSet<>();
+        singleChild(root, singles);
+        return singles;
     }
+
+    private static void singleChild(TreeNode node, Set<Integer> singles) {
+        if(node == null) return;
+        if(node.left == null && node.right != null || node.left != null && node.right == null) {
+            singles.add(node.data);
+        }
+        singleChild(node.left, singles);
+        singleChild(node.right, singles);
+    } 
 
     /**
      * Returns how many different even values are held in the tree.
@@ -64,7 +84,18 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> evens = new HashSet<>();
+        evenCount(root, evens);
+        return evens.size();
+    }
+
+    private static void evenCount(TreeNode node, Set<Integer> evens) {
+        if(node == null) return;
+        if(node.data % 2 == 0) {
+            evens.add(node.data);
+        }
+        evenCount(node.left, evens);
+        evenCount(node.right, evens);
     }
 
     /**
@@ -85,6 +116,17 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        Set<Integer> checker = new HashSet<>();
+        return repeated(root, checker);
+    }
+
+    private static boolean repeated(TreeNode node, Set<Integer> checker) {
+        if(node == null) return false;
+        
+        if(checker.contains(node.data)) {
+            return true; 
+        }    
+        checker.add(node.data);
+        return repeated(node.left, checker) || repeated(node.right, checker);
     }
 }
