@@ -1,4 +1,5 @@
 import java.util.Set;
+import java.util.HashSet;
 
 public class Practice {
 
@@ -18,7 +19,17 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> result = new HashSet<>();
+        allValues(root, result);
+        return result;
+    }
+
+    private static void allValues(TreeNode root, Set<Integer> result){
+        if (root != null){
+        result.add(root.data);
+        allValues(root.left, result);
+        allValues(root.right, result);
+        }
     }
 
     /**
@@ -41,7 +52,19 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> result = new HashSet<>();
+        oneChildValues(root, result);
+        return result;
+    }
+
+    private static void oneChildValues(TreeNode root, Set<Integer> result){
+        if (root != null){
+            if ((root.left == null) != (root.right == null)){
+                result.add(root.data);
+            }
+            oneChildValues(root.left, result);
+            oneChildValues(root.right, result);
+        }
     }
 
     /**
@@ -64,7 +87,13 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> evens = new HashSet<>();
+        for (int value : allValues(root)){
+            if (value % 2 == 0) {
+                evens.add(value);
+            }
+        }
+        return evens.size();
     }
 
     /**
@@ -85,6 +114,16 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        return hasRepeatedValue(root, new HashSet<>());
+    }
+
+    private static boolean hasRepeatedValue(TreeNode root, Set<Integer> seen){
+        if (root == null){
+            return false;
+        }
+        if (!seen.add(root.data)) {
+            return true;
+        }
+        return hasRepeatedValue(root.left, seen) || hasRepeatedValue(root.right, seen);
     }
 }
