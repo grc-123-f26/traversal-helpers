@@ -131,6 +131,25 @@ private static void collectEvens(TreeNode root, Set<Integer> result) {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
+    Set<Integer> seen = new HashSet<>();
+    return hasRepeatedValue(root, seen);
+}
+
+private static boolean hasRepeatedValue(TreeNode root, Set<Integer> seen) {
+    if (root == null) {
         return false;
     }
+
+    if (seen.contains(root.data)) {
+        return true;
+    }
+
+    seen.add(root.data);
+
+    return hasRepeatedValue(root.left, seen) ||
+           hasRepeatedValue(root.right, seen);
+}
+
+// Time complexity: O(n) expected,
+// where n is the number of nodes in the tree.
 }
