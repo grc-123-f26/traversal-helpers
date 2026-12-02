@@ -135,6 +135,31 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
+        if (root == null) {
+            return false;
+        }
+
+        Set<Integer> seen = new HashSet<>();
+        Stack<TreeNode> stack = new Stack<>();
+
+        stack.push(root);
+
+        while (!stack.isEmpty()) {
+            TreeNode current = stack.pop();
+
+            if (!seen.add(current.data)) {
+                return true;
+            }
+
+            if (current.left != null) {
+                stack.push(current.left);
+            }
+
+            if (current.right != null) {
+                stack.push(current.right);
+            }
+        }
+
         return false;
     }
 }
