@@ -50,8 +50,19 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> singles = new HashSet<>();
+        singleChild(root, singles);
+        return singles;
     }
+
+    private static void singleChild(TreeNode node, Set<Integer> singles) {
+        if(node == null) return;
+        if(node.left == null && node.right != null || node.left != null && node.right == null) {
+            singles.add(node.data);
+        }
+        singleChild(node.left, singles);
+        singleChild(node.right, singles);
+    } 
 
     /**
      * Returns how many different even values are held in the tree.
