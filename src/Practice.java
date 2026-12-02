@@ -93,7 +93,19 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        //if (root.data %2 == 0) add to set
+        if (root == null) {return 0;}
+        Set<Integer> values = new HashSet<>();
+        helperCUE(root, values);
+        return values.size();
+    }
+    private static void helperCUE(TreeNode current, Set<Integer> result) {
+        if (current==null) {return;}
+        if (current.data % 2 == 0) {
+            result.add(current.data);
+        }
+        helperCUE(current.left, result);
+        helperCUE(current.right, result);
     }
 
     /**
