@@ -1,4 +1,5 @@
 import java.util.Set;
+import java.util.HashSet;
 
 public class Practice {
 
@@ -18,7 +19,16 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> val = new HashSet<>();
+        helper(root, val);
+        return val;
+    }
+
+    private static void helper(TreeNode current, Set<Integer> values) {
+        if (current == null) {return;}
+        values.add(current.data);
+        helper(current.left, values);
+        helper(current.right, values);
     }
 
     /**
@@ -41,8 +51,22 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+    Set<Integer> oneChi = new HashSet<>();
+    helper2(root, oneChi);
+    return oneChi;
+}
+
+private static void helper2(TreeNode current, Set<Integer> values) {
+    if (current == null) {
+        return;
     }
+    if ((current.left == null && current.right != null) ||
+        (current.left != null && current.right == null)) {
+        values.add(current.data);
+    }
+    helper2(current.left, values);
+    helper2(current.right, values);
+}
 
     /**
      * Returns how many different even values are held in the tree.
@@ -63,10 +87,22 @@ public class Practice {
      * @return the number of unique even values in the tree,
      *         or 0 if there are none or root is null
      */
-    public static int countUniqueEvens(TreeNode root) {
-        return 0;
-    }
+   public static int countUniqueEvens(TreeNode root) {
+    Set<Integer> evens = new HashSet<>();
+    collectEvens(root, evens);
+    return evens.size();
+}
 
+private static void collectEvens(TreeNode current, Set<Integer> evens) {
+    if (current == null) {
+        return;
+    }
+    if (current.data % 2 == 0) {
+        evens.add(current.data);
+    }
+    collectEvens(current.left, evens);
+    collectEvens(current.right, evens);
+}
     /**
      * Returns whether any value appears in more than one node of the tree.
      * The repeated nodes can be anywhere in the tree; they do not have to
@@ -85,6 +121,16 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        return collectRepeats(root, new HashSet<>());
+    }
+
+    private static boolean collectRepeats(TreeNode current, Set<Integer> seen) {
+        if (current == null) {
+            return false;
+        }
+        if (!seen.add(current.data)) {
+            return true;
+        }
+        return collectRepeats(current.left, seen) || collectRepeats(current.right, seen);
     }
 }
