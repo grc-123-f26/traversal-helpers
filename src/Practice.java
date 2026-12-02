@@ -91,9 +91,27 @@ public class Practice {
      * @return the number of unique even values in the tree,
      *         or 0 if there are none or root is null
      */
-    public static int countUniqueEvens(TreeNode root) {
-        return 0;
+   public static int countUniqueEvens(TreeNode root) {
+    Set<Integer> result = new HashSet<>();
+    collectEvens(root, result);
+    return result.size();
+}
+
+private static void collectEvens(TreeNode root, Set<Integer> result) {
+    if (root == null) {
+        return;
     }
+
+    if (root.data % 2 == 0) {
+        result.add(root.data);
+    }
+
+    collectEvens(root.left, result);
+    collectEvens(root.right, result);
+}
+
+// Time complexity: O(n) expected,
+// where n is the number of nodes in the tree.
 
     /**
      * Returns whether any value appears in more than one node of the tree.
